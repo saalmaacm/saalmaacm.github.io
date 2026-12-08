@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Salma's portfolio website.
+  HOW TO EDIT: change the words between the tags, like <p>change this text</p>.
+  Look for the comments (grey text like this one) that say EDIT. See README.md for the full guide.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salma Charaf Megrini</title>
+<meta name="claude:search" content="Personal portfolio of a graduate business and data analyst, laid out like a magazine. A large serif headline and photo, six data analysis projects with chart previews and expandable plans, then experience, background and contact. Warm off-white page with plum and peach accents.">
+<meta name="description" content="Portfolio of Salma Charaf Megrini, graduate business and data analyst: SQL, Python and Power BI projects on public data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Colours: change these to recolour the whole site */
+:root{color-scheme:light;--bg:#fbf6f1;--ink:#231a24;--mute:#6b5866;--plum:#8a2f62;--peach:#f3c7ae;--rule:#dccbc4;--card:#fffdfb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--plum)}
+a:hover{color:var(--plum)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 14px}
+img{max-width:100%;display:block}
+.in{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;border-bottom:1px solid var(--ink);padding:22px 0 14px;font-size:15px}
+.mast b{font:600 20px Fraunces,serif;margin-right:auto}
+.mast a{text-decoration:none}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(32px,5vw,64px) 0}
+.photo{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--peach)}
+h1{font-weight:800;font-size:clamp(46px,7.4vw,96px);line-height:.95}
+.dek{font:400 clamp(20px,2.2vw,25px)/1.42 Fraunces,serif;margin:24px 0 0;max-width:24em}
+.by{margin-top:22px;font-size:15px;color:var(--mute)}
+.by a{color:var(--ink);font-weight:600}
+.sec{border-top:6px double var(--ink);padding:24px 0 clamp(40px,5vw,64px)}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:12px}
+.sec h2{font-weight:800;font-size:clamp(32px,4vw,46px);line-height:1}
+.hd p{color:var(--mute);margin:0;max-width:34em}
+.projects{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px)}
+.proj{padding:32px 0;border-bottom:1px solid var(--rule);display:grid;gap:14px;align-content:start}
+.proj.wide{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.k{color:var(--plum);font-weight:600;font-size:14px;margin:0}
+.proj h3{font-weight:600;line-height:1.1;margin:6px 0 10px;font-size:clamp(24px,2.6vw,30px)}
+.proj.wide h3{font-size:clamp(30px,3.8vw,44px)}
+.st{color:var(--mute);font-size:14px}
+figure{margin:0;border:1px solid var(--rule);background:var(--card)}
+details{margin-top:4px}
+summary{cursor:pointer;font-weight:600;color:var(--plum);list-style:none;display:inline-block;padding:6px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +"}
+details[open] summary::after{content:" −"}
+details h4{font:600 14px "Source Sans 3",sans-serif;color:var(--plum);margin:18px 0 4px}
+details ul,details ol{margin:0;padding-left:20px}
+details li{margin-bottom:5px}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
+.quote{font:600 clamp(24px,2.8vw,32px)/1.25 Fraunces,serif;color:var(--plum);margin:0}
+.quote+p{color:var(--mute);font-size:14px;margin-top:12px}
+.job{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--rule)}
+.job:first-child{border-top:0;padding-top:0}
+.when{font-size:14px;color:var(--mute);padding-top:4px}
+.job h3{font-size:21px;font-weight:600;margin-bottom:4px}
+.job h3 small{font:400 15px "Source Sans 3",sans-serif;color:var(--mute);letter-spacing:0}
+.job p{margin:0}
+.bg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.bg h3{font-size:20px;font-weight:600;margin-bottom:8px}
+.bg p{font-size:16px;margin-bottom:8px}
+.end{background:var(--plum);color:#fff;margin-top:20px}
+.end .in{padding-block:clamp(44px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.end h2{color:#fff;font-weight:800;font-size:clamp(34px,4.6vw,56px);line-height:1}
+.end p{font-size:18px;margin:16px 0 0;max-width:28em}
+.end a{color:#fff;text-decoration-color:#fff}
+.lk{font:600 20px Fraunces,serif;display:grid;gap:8px}
+.foot{font-size:14px;color:var(--mute);padding:18px 0}
+@media(max-width:820px){.cover,.prof,.end .in,.proj.wide{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:minmax(0,1fr)}.bg{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:1/1;max-height:420px}}
+@media(max-width:520px){.mast a{display:none}.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="in">
+<header class="mast"><b>Salma Charaf Megrini</b><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></header>
+
+<!-- ===== EDIT: TOP OF THE PAGE ===== -->
+<div class="cover">
+  <!-- Your photo: replace images/photo.jpg with your own photo, using the same name -->
+  <img class="photo" src="images/photo.jpg" alt="Salma Charaf Megrini">
+  <div>
+    <h1>Numbers, but make them useful.</h1>
+    <p class="dek">I’m Salma, a business and data science student at Copenhagen Business School. I like the questions that come up when you’re actually running something: a family business, three Airbnbs, a bid due on Friday.</p>
+    <p class="by">Looking for graduate data, business and operations analyst roles in the UK from September 2027 · <a href="#contact">Get in touch</a></p>
+  </div>
+</div>
+
+<!-- ===== EDIT: PROJECTS ===== -->
+<section class="sec" id="projects">
+  <div class="hd"><h2>Projects</h2><p>Six analyses on public data, each starting from a question I’ve met at work. I’m building them in this order.</p></div>
+  <div class="projects">
+
+    <!-- ================= PROJECT 1 START =================
+         To add a project: copy everything from this START line down to the END line,
+         paste it below, and change the text. Add class "wide" to make it full width. -->
+    <article class="proj wide" id="suppliers">
+      <div class="txt">
+        <p class="k">Operations · SQL · Power BI</p>
+        <h3>Which suppliers deliver late, and what does it cost?</h3>
+        <p>Across 100,000 real online orders, which sellers deliver late most often, how much of each order goes on freight, and how much do delays hurt reviews?</p>
+        <p class="st">Starting first</p>
+        <details>
+          <summary>Read the plan</summary>
+          <h4>Why I picked it</h4>
+          <p>In our family business I help choose suppliers and chase orders, and we’ve never had a proper scorecard. I wanted to build the one I’d use.</p>
+          <h4>Data</h4>
+          <ul>
+          <li><a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist Brazilian e-commerce dataset, nine related tables (Kaggle)</a></li>
+          </ul>
+          <h4>How I’m approaching it</h4>
+          <ol>
+          <li>Load the tables into PostgreSQL and check keys, dates and missing values.</li>
+          <li>Write SQL for on-time rate, average delay and freight share by seller, region and category, using CTEs and window functions to rank sellers.</li>
+          <li>Join delays to review scores to see how much lateness costs in ratings.</li>
+          <li>Build a Power BI scorecard with drill-down to individual sellers.</li>
+          </ol>
+          <h4>What it will include</h4>
+          <ul>
+          <li>Power BI supplier scorecard</li>
+          <li>SQL on GitHub</li>
+          <li>A one-page note for an operations manager</li>
+          </ul>
+          <h4>Results</h4>
+          <p>Coming soon.</p>
+          <!-- When it's done, add a link to your GitHub code or dashboard here, like:
+          <p><a href="https://github.com/YOUR-NAME/project-name">See the code on GitHub</a></p> -->
+        </details>
+      </div>
+      <!-- The chart: swap this picture for a screenshot of your real dashboard.
+           Put the file in the images folder and change the file name after src= -->
+      <figure><img src="images/chart-suppliers.svg" alt="Bar chart of on-time delivery rate by seller"></figure>
+    </article>
+    <!-- ================= PROJECT 1 END ================= -->
+    <!-- ================= PROJECT 2 START =================
+         To add a project: copy everything from this START line down to the END line,
+         paste it below, and change the text. Add class "wide" to make it full width. -->
+    <article class="proj" id="councils">
+      <div class="txt">
+        <p class="k">Finance · Excel · SQL · Power BI (DAX)</p>
+        <h3>Did English councils spend what they budgeted?</h3>
+        <p>How far did councils’ actual spending land from their budgets, which services drift most, and is it getting worse?</p>
+        <p class="st">Up next</p>
+        <details>
+          <summary>Read the plan</summary>
+          <h4>Why I picked it</h4>
+          <p>At GeoNet I compared revenue with budget every month, and at mthree I built finance dashboards. This is budget-vs-actual reporting at a much bigger scale.</p>
+          <h4>Data</h4>
+          <ul>
+          <li><a href="https://www.gov.uk/government/collections/local-authority-revenue-expenditure-and-financing">Local authority revenue expenditure and financing: budgets and outturn (GOV.UK)</a></li>
+          </ul>
+          <h4>How I’m approaching it</h4>
+          <ol>
+          <li>Combine several years of budget and outturn files and match councils and service lines.</li>
+          <li>Calculate variance in pounds and percent by council, region and service.</li>
+          <li>Build a Power BI report in the style of a monthly finance pack, with DAX measures for variance and year-on-year change.</li>
+          <li>Flag the services and councils with the largest repeated overspends.</li>
+          </ol>
+          <h4>What it will include</h4>
+          <ul>
+          <li>Power BI variance report</li>
+          <li>Cleaned dataset and SQL on GitHub</li>
+          <li>Short write-up of what stands out</li>
+          </ul>
+          <h4>Results</h4>
+          <p>Coming soon.</p>
+          <!-- When it's done, add a link to your GitHub code or dashboard here, like:
+          <p><a href="https://github.com/YOUR-NAME/project-name">See the code on GitHub</a></p> -->
+        </details>
+      </div>
+      <!-- The chart: swap this picture for a screenshot of your real dashboard.
+           Put the file in the images folder and change the file name after src= -->
+      <figure><img src="images/chart-councils.svg" alt="Line chart of council spending against budget"></figure>
+    </article>
+    <!-- ================= PROJECT 2 END ================= -->
+    <!-- ================= PROJECT 3 START =================
+         To add a project: copy everything from this START line down to the END line,
+         paste it below, and change the text. Add class "wide" to make it full width. -->
+    <article class="proj" id="contracts">
+      <div class="txt">
+        <p class="k">Bids and procurement · Python · SQL · Power BI</p>
+        <h3>Who wins UK public sector contracts?</h3>
+        <p>Where does UK public contract money go by sector and region, how big are typical awards, and how often do small businesses win?</p>
+        <p class="st">Planned</p>
+        <details>
+          <summary>Read the plan</summary>
+          <h4>Why I picked it</h4>
+          <p>At mthree I supported bids and RFPs for projects worth over €1M. I want to see the tender market from the outside, the way a bid team would.</p>
+          <h4>Data</h4>
+          <ul>
+          <li><a href="https://www.contractsfinder.service.gov.uk/">Contracts Finder open data (GOV.UK)</a></li>
+          <li><a href="https://www.find-tender.service.gov.uk/">Find a Tender service</a></li>
+          </ul>
+          <h4>How I’m approaching it</h4>
+          <ol>
+          <li>Pull award notices with Python from the open data API.</li>
+          <li>Model buyers, suppliers, sectors and awards as SQL tables.</li>
+          <li>Look at award value by sector and region, SME share over time, time from tender to award, and repeat winners.</li>
+          <li>Build a Power BI report a bid team could use to decide which tenders to chase.</li>
+          </ol>
+          <h4>What it will include</h4>
+          <ul>
+          <li>Power BI report</li>
+          <li>Python and SQL on GitHub</li>
+          <li>Write-up of findings</li>
+          </ul>
+          <h4>Results</h4>
+          <p>Coming soon.</p>
+          <!-- When it's done, add a link to your GitHub code or dashboard here, like:
+          <p><a href="https://github.com/YOUR-NAME/project-name">See the code on GitHub</a></p> -->
+        </details>
+      </div>
+      <!-- The chart: swap this picture for a screenshot of your real dashboard.
+           Put the file in the images folder and change the file name after src= -->
+      <figure><img src="images/chart-contracts.svg" alt="Bar chart of contract value by sector"></figure>
+    </article>
+    <!-- ================= PROJECT 3 END ================= -->
+    <!-- ================= PROJECT 4 START =================
+         To add a project: copy everything from this START line down to the END line,
+         paste it below, and change the text. Add class "wide" to make it full width. -->
+    <article class="proj" id="customers">
+      <div class="txt">
+        <p class="k">Customers and marketing · SQL · Python · Tableau</p>
+        <h3>Who are a UK online shop’s best customers?</h3>
+        <p>Which customers come back, how quickly do new customers drop off, and what groups do they fall into?</p>
+        <p class="st">Planned</p>
+        <details>
+          <summary>Read the plan</summary>
+          <h4>Why I picked it</h4>
+          <p>At TechNative I tracked bootcamp cohorts in a CRM. This applies the same cohort thinking to a real UK retailer, plus the clustering I’ve learned at CBS.</p>
+          <h4>Data</h4>
+          <ul>
+          <li><a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">Online Retail II, a UK online retailer 2009 – 2011 (UCI Machine Learning Repository)</a></li>
+          </ul>
+          <h4>How I’m approaching it</h4>
+          <ol>
+          <li>Clean returns, cancellations and missing customer IDs.</li>
+          <li>Build monthly cohort retention tables in SQL.</li>
+          <li>Score customers on recency, frequency and spend, then group them with k-means clustering in Python.</li>
+          <li>Show cohorts and segments in a Tableau dashboard with a suggested action for each group.</li>
+          </ol>
+          <h4>What it will include</h4>
+          <ul>
+          <li>Tableau dashboard</li>
+          <li>Python notebook and SQL on GitHub</li>
+          <li>Segment profiles with recommendations</li>
+          </ul>
+          <h4>Results</h4>
+          <p>Coming soon.</p>
+          <!-- When it's done, add a link to your GitHub code or dashboard here, like:
+          <p><a href="https://github.com/YOUR-NAME/project-name">See the code on GitHub</a></p> -->
+        </details>
+      </div>
+      <!-- The chart: swap this picture for a screenshot of your real dashboard.
+           Put the file in the images folder and change the file name after src= -->
+      <figure><img src="images/chart-customers.svg" alt="Heatmap of customer retention by month"></figure>
+    </article>
+    <!-- ================= PROJECT 4 END ================= -->
+    <!-- ================= PROJECT 5 START =================
+         To add a project: copy everything from this START line down to the END line,
+         paste it below, and change the text. Add class "wide" to make it full width. -->
+    <article class="proj" id="airbnb">
+      <div class="txt">
+        <p class="k">Pricing · SQL · Python (regression) · Tableau</p>
+        <h3>What makes an Airbnb in Sevilla earn more?</h3>
+        <p>Which features, neighbourhoods and seasons drive occupancy and revenue, and how should a host with three flats price them through the year?</p>
+        <p class="st">Planned</p>
+        <details>
+          <summary>Read the plan</summary>
+          <h4>Why I picked it</h4>
+          <p>I look after three family Airbnbs, so I set prices and answer guests every week. I want to know what actually moves bookings.</p>
+          <h4>Data</h4>
+          <ul>
+          <li><a href="https://insideairbnb.com/get-the-data/">Inside Airbnb: Sevilla listings, calendar and reviews</a></li>
+          </ul>
+          <h4>How I’m approaching it</h4>
+          <ol>
+          <li>Load listings, calendar and reviews into SQL and clean prices and dates.</li>
+          <li>Calculate occupancy, average nightly rate and revenue per night by area and month.</li>
+          <li>Fit a regression in Python to estimate how much location, size, rating and minimum stay are each worth.</li>
+          <li>Turn it into a Tableau dashboard and a one-page pricing guide for a small host.</li>
+          </ol>
+          <h4>What it will include</h4>
+          <ul>
+          <li>Tableau dashboard</li>
+          <li>Python notebook on GitHub</li>
+          <li>One-page pricing guide</li>
+          </ul>
+          <h4>Results</h4>
+          <p>Coming soon.</p>
+          <!-- When it's done, add a link to your GitHub code or dashboard here, like:
+          <p><a href="https://github.com/YOUR-NAME/project-name">See the code on GitHub</a></p> -->
+        </details>
+      </div>
+      <!-- The chart: swap this picture for a screenshot of your real dashboard.
+           Put the file in the images folder and change the file name after src= -->
+      <figure><img src="images/chart-airbnb.svg" alt="Column chart of occupancy by month"></figure>
+    </article>
+    <!-- ================= PROJECT 5 END ================= -->
+    <!-- ================= PROJECT 6 START =================
+         To add a project: copy everything from this START line down to the END line,
+         paste it below, and change the text. Add class "wide" to make it full width. -->
+    <article class="proj wide" id="forecast">
+      <div class="txt">
+        <p class="k">Forecasting · Python (time series) · Power BI</p>
+        <h3>How busy will Sevilla be next year?</h3>
+        <p>Can monthly tourist nights in Sevilla be forecast well enough to plan prices and staffing a year ahead?</p>
+        <p class="st">Planned</p>
+        <details>
+          <summary>Read the plan</summary>
+          <h4>Why I picked it</h4>
+          <p>This follows on from the Airbnb project: knowing the busy months ahead of time is what actually helps with pricing.</p>
+          <h4>Data</h4>
+          <ul>
+          <li><a href="https://www.ine.es/">INE hotel occupancy survey, monthly overnight stays by tourist destination (Spain)</a></li>
+          </ul>
+          <h4>How I’m approaching it</h4>
+          <ol>
+          <li>Collect ten or more years of monthly data and mark the COVID period.</li>
+          <li>Break the series into trend and seasonality, then compare seasonal naive, SARIMA and Prophet forecasts.</li>
+          <li>Check accuracy on a held-out year with MAPE.</li>
+          <li>Show the forecast and its uncertainty in Power BI.</li>
+          </ol>
+          <h4>What it will include</h4>
+          <ul>
+          <li>Forecast notebook on GitHub</li>
+          <li>Power BI forecast view</li>
+          <li>Short note on accuracy and limits</li>
+          </ul>
+          <h4>Results</h4>
+          <p>Coming soon.</p>
+          <!-- When it's done, add a link to your GitHub code or dashboard here, like:
+          <p><a href="https://github.com/YOUR-NAME/project-name">See the code on GitHub</a></p> -->
+        </details>
+      </div>
+      <!-- The chart: swap this picture for a screenshot of your real dashboard.
+           Put the file in the images folder and change the file name after src= -->
+      <figure><img src="images/chart-forecast.svg" alt="Line chart of tourist nights with a forecast"></figure>
+    </article>
+    <!-- ================= PROJECT 6 END ================= -->
+  </div>
+  <!-- Delete this line once every chart is a real one -->
+  <p class="note">The charts show what each finished project will look like and use sample numbers. I replace them with real results as each project is done.</p>
+</section>
+
+<!-- ===== EDIT: EXPERIENCE ===== -->
+<section class="sec" id="experience">
+  <div class="prof">
+    <div><p class="quote">“The middle person between finance, talent and sales: planning, reporting and keeping projects on track.”</p><p>How I describe my job at mthree</p></div>
+    <div>
+      <div class="job"><span class="when">Dec 2024 – Jun 2025</span><div><h3>Business Operations Specialist <small>· mthree, London</small></h3><p>Looked after client onboarding, bids and RFPs for projects worth over €1M, keeping the numbers and documents matched across systems. Built NetSuite dashboards so accounting could follow costs, and set up a central SharePoint hub after the parent company divestment.</p></div></div>
+      <div class="job"><span class="when">Jun – Nov 2024</span><div><h3>Project Assistant <small>· TechNative Digital, Brighton</small></h3><p>Analysed SEO and engagement data to suggest changes to the marketing plan, and tracked how each bootcamp cohort was doing in the CRM for the CEO.</p></div></div>
+      <div class="job"><span class="when">Jun – Aug 2023</span><div><h3>Business Analyst Intern <small>· GeoNet Telecom, London</small></h3><p>Compared monthly revenue with budget to find gaps for account managers, and researched markets and prospects.</p></div></div>
+      <div class="job"><span class="when">Alongside</span><div><h3>Family business and more</h3><p>Suppliers and orders for ArgoLiquidGas, our refrigerant gas business in Spain. Pricing and guests for three family Airbnbs. Partnerships at TechLabs Copenhagen with Accenture. Treasurer of the Arab Society at Sussex.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDIT: BACKGROUND ===== -->
+<section class="sec">
+  <div class="bg">
+    <div><h3>Studying</h3><p>MSc Business Administration &amp; Data Science, Copenhagen Business School, 2025 – 2027, with an exchange at Koç University, Istanbul.</p><p>BSc Economics &amp; Management Studies, University of Sussex, 2021 – 2024.</p></div>
+    <div><h3>Tools</h3><p>Excel, Python (pandas, NumPy), R, Power BI and Tableau. Building SQL through these projects.</p><p>NetSuite, Dynamics 365, Salesforce and HubSpot from work.</p></div>
+    <div><h3>Languages</h3><p>English, Spanish, Arabic, and French (B1). Grew up in Spain, worked in the UK, now studying in Denmark.</p></div>
+  </div>
+</section>
+</div>
+
+<!-- ===== EDIT: CONTACT (check your LinkedIn link!) ===== -->
+<section class="end" id="contact"><div class="in">
+  <div><h2>Say hello.</h2><p>If you’re hiring a graduate analyst, or want to talk through any of these projects, I’d love to hear from you.</p></div>
+  <div class="lk"><a href="mailto:saalmaacm@gmail.com">saalmaacm@gmail.com</a><a href="https://linkedin.com/in/salma">LinkedIn</a><a href="https://github.com/saalmaacm">GitHub</a></div>
+</div></section>
+<div class="in foot">Salma Charaf Megrini · Copenhagen</div>
+</body>
+</html>
